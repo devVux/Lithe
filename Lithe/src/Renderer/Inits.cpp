@@ -1,4 +1,5 @@
 
+#include "ErrorType.hpp"
 #include "Log.hpp"
 #include "RenderSystem.hpp"
 
