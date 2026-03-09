@@ -24,8 +24,9 @@ foreach(CONFIG ${CMAKE_CONFIGURATION_TYPES})
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER} ${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR}/${CONFIG})
 endforeach()
 
-add_subdirectory(Lithe)
 add_subdirectory(Sandbox)
+#add_subdirectory(Editor)
+add_subdirectory(Lithe)
 
 add_custom_target(copy-compile-commands ALL
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
