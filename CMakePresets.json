@@ -1,108 +1,111 @@
 {
-  "version": 6,
-  "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 25,
-    "patch": 0
-  },
-  "configurePresets": [
-    {
-      "name": "windows-msvc",
-      "displayName": "Windows (msvc)",
-      "generator": "Ninja Multi-Config",
-      "binaryDir": "${sourceDir}/out/build/windows/msvc",
-      "installDir": "${sourceDir}/out/install/windows/msvc",
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Windows"
-      },
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "cl",
-        "CMAKE_CXX_COMPILER": "cl",
-        "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_MANIFEST_MODE": "ON",
-        "VCPKG_TARGET_TRIPLET": "x64-windows",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
-    },
-    {
-      "name": "windows-clang",
-      "displayName": "Windows (clang)",
-      "generator": "Ninja Multi-Config",
-      "binaryDir": "${sourceDir}/out/build/windows/clang",
-      "installDir": "${sourceDir}/out/install/windows/clang",
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Windows"
-      },
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "clang-cl",
-        "CMAKE_CXX_COMPILER": "clang-cl",
-        "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_MANIFEST_MODE": "ON",
-        "VCPKG_TARGET_TRIPLET": "x64-windows",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
-    },
-    {
-      "name": "linux-clang",
-      "displayName": "Linux (clang)",
-      "generator": "Ninja Multi-Config",
-      "binaryDir": "${sourceDir}/out/build/linux/clang",
-      "installDir": "${sourceDir}/out/install/linux/clang",
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Linux"
-      },
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
-        "VCPKG_MANIFEST_MODE": "ON",
-        "VCPKG_TARGET_TRIPLET": "x64-linux",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
-    }
-  ],
-  "buildPresets": [
-    {
-      "name": "windows-msvc-debug",
-      "displayName": "Windows msvc Debug",
-      "configurePreset": "windows-msvc",
-      "configuration": "Debug"
-    },
-    {
-      "name": "windows-msvc-release",
-      "displayName": "Windows msvc Release",
-      "configurePreset": "windows-msvc",
-      "configuration": "Release"
-    },
-    {
-      "name": "windows-clang-debug",
-      "displayName": "Windows clang Debug",
-      "configurePreset": "windows-clang",
-      "configuration": "Debug"
-    },
-    {
-      "name": "windows-clang-release",
-      "displayName": "Windows clang Release",
-      "configurePreset": "windows-clang",
-      "configuration": "Release"
-    },
-    {
-      "name": "linux-clang-debug",
-      "displayName": "Linux clang Debug",
-      "configurePreset": "linux-clang",
-      "configuration": "Debug"
-    },
-    {
-      "name": "linux-clang-release",
-      "displayName": "Linux clang Release",
-      "configurePreset": "linux-clang",
-      "configuration": "Release"
-    }
-  ]
+	"version": 6,
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 25,
+		"patch": 0
+	},
+	"configurePresets": [
+		{
+			"name": "windows-msvc",
+			"displayName": "Windows (msvc)",
+			"generator": "Ninja Multi-Config",
+			"binaryDir": "${sourceDir}/out/build/windows/msvc",
+			"installDir": "${sourceDir}/out/install/windows/msvc",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "cl",
+				"CMAKE_CXX_COMPILER": "cl",
+				"CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
+				"VCPKG_MANIFEST_MODE": "ON",
+				"VCPKG_TARGET_TRIPLET": "x64-windows",
+				"VCPKG_OVERLAY_PORTS": "./ports/",
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+			}
+		},
+		{
+			"name": "windows-clang",
+			"displayName": "Windows (clang)",
+			"generator": "Ninja Multi-Config",
+			"binaryDir": "${sourceDir}/out/build/windows/clang",
+			"installDir": "${sourceDir}/out/install/windows/clang",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "clang-cl",
+				"CMAKE_CXX_COMPILER": "clang-cl",
+				"CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
+				"VCPKG_MANIFEST_MODE": "ON",
+				"VCPKG_TARGET_TRIPLET": "x64-windows",
+				"VCPKG_OVERLAY_PORTS": "./ports/",
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+			}
+		},
+		{
+			"name": "linux-clang",
+			"displayName": "Linux (clang)",
+			"generator": "Ninja Multi-Config",
+			"binaryDir": "${sourceDir}/out/build/linux/clang",
+			"installDir": "${sourceDir}/out/install/linux/clang",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			},
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "clang",
+				"CMAKE_CXX_COMPILER": "clang++",
+				"CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
+				"VCPKG_MANIFEST_MODE": "ON",
+				"VCPKG_TARGET_TRIPLET": "x64-linux",
+				"VCPKG_OVERLAY_PORTS": "./ports/",
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "windows-msvc-debug",
+			"displayName": "Windows msvc Debug",
+			"configurePreset": "windows-msvc",
+			"configuration": "Debug"
+		},
+		{
+			"name": "windows-msvc-release",
+			"displayName": "Windows msvc Release",
+			"configurePreset": "windows-msvc",
+			"configuration": "Release"
+		},
+		{
+			"name": "windows-clang-debug",
+			"displayName": "Windows clang Debug",
+			"configurePreset": "windows-clang",
+			"configuration": "Debug"
+		},
+		{
+			"name": "windows-clang-release",
+			"displayName": "Windows clang Release",
+			"configurePreset": "windows-clang",
+			"configuration": "Release"
+		},
+		{
+			"name": "linux-clang-debug",
+			"displayName": "Linux clang Debug",
+			"configurePreset": "linux-clang",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-clang-release",
+			"displayName": "Linux clang Release",
+			"configurePreset": "linux-clang",
+			"configuration": "Release"
+		}
+	]
 }

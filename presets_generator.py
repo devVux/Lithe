@@ -15,7 +15,8 @@ CONFIG = {
                         "CMAKE_CXX_COMPILER": "cl",
                         "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
                         "VCPKG_MANIFEST_MODE": "ON",
-				        "VCPKG_TARGET_TRIPLET": "x64-windows"
+				        "VCPKG_TARGET_TRIPLET": "x64-windows",
+                        "VCPKG_OVERLAY_PORTS": "./ports/"
                     }
                 },
                 "clang": {
@@ -24,7 +25,9 @@ CONFIG = {
                         "CMAKE_CXX_COMPILER": "clang-cl",
                         "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
 				        "VCPKG_MANIFEST_MODE": "ON",
-				        "VCPKG_TARGET_TRIPLET": "x64-windows"
+				        "VCPKG_TARGET_TRIPLET": "x64-windows",
+
+                        "VCPKG_OVERLAY_PORTS": "./ports/"
                     }
                 }
             }
@@ -38,7 +41,8 @@ CONFIG = {
                         "CMAKE_CXX_COMPILER": "clang++",
                         "CMAKE_TOOLCHAIN_FILE": "./vendor/vcpkg/scripts/buildsystems/vcpkg.cmake",
 				        "VCPKG_MANIFEST_MODE": "ON",
-                        "VCPKG_TARGET_TRIPLET": "x64-linux"
+                        "VCPKG_TARGET_TRIPLET": "x64-linux",
+                        "VCPKG_OVERLAY_PORTS": "./ports/"
                     }
                 }
             }
