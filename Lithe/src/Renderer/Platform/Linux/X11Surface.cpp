@@ -1,8 +1,11 @@
 #include "SurfaceFactory.hpp"
 
+// clang-format off
+#define VK_USE_PLATFORM_XLIB_KHR
 #include <X11/Xlib.h>
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_xlib.h>
+// clang-format on
 
 namespace Lithe::SurfaceFactory {
 std::expected<VkSurfaceKHR, E> createSurface(VkInstance instance, ISurface& surface) {
