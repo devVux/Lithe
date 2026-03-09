@@ -1,0 +1,30 @@
+{
+	"$schema": "https://raw.githubusercontent.com/mfussenegger/dapconfig-schema/master/dapconfig-schema.json",
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Sandbox",
+			"program": "${workspaceFolder}/out/build/linux/clang/bin/Debug/Sandbox",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"stopAtEntry": false,
+			"externalConsole": false,
+			"MIMode": "lldb",
+			"preLaunchTask": "build-sandbox"
+		},
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "Debug Editor",
+			"program": "${workspaceFolder}/out/build/linux/clang/bin/Debug/Editor",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"stopAtEntry": false,
+			"externalConsole": false,
+			"MIMode": "lldb",
+			"preLaunchTask": "build-editor"
+		}
+	]
+}
