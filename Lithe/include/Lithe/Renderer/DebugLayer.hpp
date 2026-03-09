@@ -8,30 +8,50 @@
 
 namespace Lithe {
 
-struct DebugInfo {
-	double	 delta;
-	uint32_t drawCalls;
-	uint32_t instanceCount;
-	uint32_t mergedBatches;
+struct RenderStats {
+	struct Additional {
+		uint32_t drawCalls	   = 0;
+		uint32_t instanceCount = 0;
+		uint32_t mergedBatches = 0;
 
-	uint32_t triangleCount;
-	uint32_t vertexCount;
+		uint32_t triangleCount = 0;
+		uint32_t vertexCount   = 0;
+	};
 
-	std::unordered_map<MaterialID, uint32_t> materialDrawCalls;
-	std::unordered_map<MeshID, uint32_t>	 meshDrawCalls;
+	double	   delta = 0.0;
+	Additional total;
+
+	struct Internal {
+		uint32_t drawCalls	   = 0;
+		uint32_t instanceCount = 0;
+		uint32_t mergedBatches = 0;
+
+		uint32_t triangleCount = 0;
+		uint32_t vertexCount   = 0;
+	};
+
+	std::unordered_map<MaterialID, Internal> materialInfos;
+	std::unordered_map<MeshID, Internal>	 meshInfos;
 
 	void reset() noexcept {
-		delta = 0;
+		delta = 0.0;
+		total = Additional {};
+		materialInfos.clear();
+		meshInfos.clear();
+	}
 
-		drawCalls	  = 0;
-		instanceCount = 0;
-		mergedBatches = 0;
+	void addInstance(MaterialID mat, MeshID mesh, uint32_t triangles, uint32_t vertices, uint32_t instanceCount) {
+		auto& m			 = materialInfos[mat];
+		m.instanceCount += instanceCount;
+		m.drawCalls++;
+		m.triangleCount += triangles;
+		m.vertexCount	+= vertices;
 
-		triangleCount = 0;
-		vertexCount	  = 0;
-
-		materialDrawCalls.clear();
-		meshDrawCalls.clear();
+		auto& mm		  = meshInfos[mesh];
+		mm.instanceCount += instanceCount;
+		mm.drawCalls++;
+		mm.triangleCount += triangles;
+		mm.vertexCount	 += vertices;
 	}
 };
 
@@ -53,7 +73,7 @@ public:
 		Size			 windowSize
 	);
 
-	void update(VkCommandBuffer cmd, const DebugInfo& info) noexcept;
+	void update(VkCommandBuffer cmd, const RenderStats&) noexcept;
 
 private:
 

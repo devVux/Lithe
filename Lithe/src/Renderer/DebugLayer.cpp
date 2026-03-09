@@ -200,26 +200,60 @@ void DebugLayer::init(
 	});
 }
 
-void DebugLayer::update(VkCommandBuffer cmd, const DebugInfo& info) noexcept {
+void DebugLayer::update(VkCommandBuffer cmd, const RenderStats& stats) noexcept {
 	ImGui_ImplVulkan_NewFrame();
 	ImGui::NewFrame();
 
+	using namespace ImGui;
+
 	// Example debug window
-	ImGui::Begin("Debug Info");
-	ImGui::Text("FPS: %.1f", 1 / info.delta);
-	ImGui::Text("Frame time: %f ms", info.delta);
-	ImGui::Text("Draw calls: %d", info.drawCalls);
+	Begin("Debug stats");
+	Text("FPS: %.1f", 1 / stats.delta);
+	Text("Frame time: %f ms", stats.delta);
+	Text("Draw calls: %d", stats.total.drawCalls);
+	Text("Instances: %d", stats.total.instanceCount);
+	Text("Triangles: %d", stats.total.triangleCount);
+	Text("Vertices: %d", stats.total.vertexCount);
 
-	if (ImGui::CollapsingHeader("Stats")) {
-		ImGui::Text("Instances: %d", info.instanceCount);
-		ImGui::Text("Triangles: %d", info.triangleCount);
-		ImGui::Text("Vertices: %d", info.vertexCount);
+	Separator();
 
-		for (const auto& [key, value] : info.materialDrawCalls)
-			ImGui::Text("[Material = %d] draw calls: %d", key, value);
+	if (TreeNode("Stats")) {
+		if (TreeNode("Materials")) {
+			PushID("materials");
+			for (auto const& [mat, info] : stats.materialInfos) {
+				PushID(mat);
+				if (TreeNodeEx(("Material " + std::to_string(mat)).c_str())) {
+					Text("Draw calls: %u", info.drawCalls);
+					Text("Instances: %u", info.instanceCount);
+					Text("Triangles: %u", info.triangleCount);
+					Text("Vertices: %u", info.vertexCount);
+					TreePop();
+				}
+				PopID();
+			}
+			PopID();
+			TreePop();
+		}
 
-		for (const auto& [key, value] : info.meshDrawCalls)
-			ImGui::Text("[Mesh = %d] draw calls: %d", key, value);
+		if (TreeNode("Meshes")) {
+			PushID("meshes");
+			for (auto const& [mesh, info] : stats.meshInfos) {
+				PushID(mesh);
+				if (TreeNodeEx(("Mesh " + std::to_string(mesh)).c_str())) {
+					Text("Draw calls: %u", info.drawCalls);
+					Text("Instances: %u", info.instanceCount);
+					Text("Triangles: %u", info.triangleCount);
+					Text("Vertices: %u", info.vertexCount);
+					TreePop();
+				}
+				PopID();
+			}
+			PopID();
+
+			TreePop();
+		}
+
+		TreePop();
 	}
 
 	ImGui::End();
