@@ -33,6 +33,7 @@ target_sources(Scene
 	PRIVATE
 		"Scene.cpp"
 		"PerspectiveCamera.cpp"
+		"RenderMediator.cpp"
 
 
     PUBLIC
@@ -42,4 +43,6 @@ target_sources(Scene
             "${LT_SCENE_INCLUDE_DIR}/Scene.hpp"
             "${LT_SCENE_INCLUDE_DIR}/ResourceCache.hpp"
             "${LT_SCENE_INCLUDE_DIR}/PerspectiveCamera.hpp"
+			"${LT_SCENE_INCLUDE_DIR}/RenderMediator.hpp"
+			"${LT_SCENE_INCLUDE_DIR}/Components.hpp"
 )
