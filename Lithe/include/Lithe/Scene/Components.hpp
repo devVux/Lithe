@@ -11,6 +11,7 @@ struct TagComponent {
 	std::string value;
 
 	explicit TagComponent(std::string tag = "") : value(std::move(tag)) { }
+
 	~TagComponent() noexcept = default;
 
 	TagComponent(const TagComponent&)			 = default;
@@ -25,6 +26,7 @@ struct RenderComponent {
 	bool value;
 
 	explicit RenderComponent(bool value = false) : value(value) { }
+
 	~RenderComponent() noexcept = default;
 
 	RenderComponent(const RenderComponent&)			   = default;
@@ -39,6 +41,7 @@ struct StaticComponent {
 	bool value;
 
 	explicit StaticComponent(bool value = true) : value(value) { }
+
 	~StaticComponent() noexcept = default;
 
 	StaticComponent(const StaticComponent&)			   = default;
@@ -53,6 +56,7 @@ struct TransformComponent {
 	glm::mat4 value;
 
 	explicit TransformComponent(glm::mat4 value = glm::mat4(1.0f)) : value(value) { }
+
 	~TransformComponent() noexcept = default;
 
 	TransformComponent(const TransformComponent&)			 = default;
@@ -67,6 +71,7 @@ struct MeshComponent {
 	MeshID value;
 
 	explicit MeshComponent(MeshID value = MeshID {0}) : value(value) { }
+
 	~MeshComponent() noexcept = default;
 
 	MeshComponent(const MeshComponent&)			   = default;
@@ -75,6 +80,20 @@ struct MeshComponent {
 	MeshComponent& operator=(MeshComponent&&)	   = default;
 
 	operator auto() const noexcept { return value; };
+};
+
+struct LightComponent {
+	glm::vec3 position;
+	glm::vec4 color;
+
+	explicit LightComponent(glm::vec3 pos, glm::vec4 col) : position(pos), color(col) { }
+
+	~LightComponent() noexcept = default;
+
+	LightComponent(const LightComponent&)			 = default;
+	LightComponent(LightComponent&&)				 = default;
+	LightComponent& operator=(const LightComponent&) = default;
+	LightComponent& operator=(LightComponent&&)		 = default;
 };
 
 } // namespace Lithe

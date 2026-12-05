@@ -5,7 +5,6 @@
 #include "IInput.hpp"
 
 #include <entt/entt.hpp>
-#include <vector>
 
 namespace Lithe {
 
@@ -27,7 +26,7 @@ public:
 		return mRegistry.view<T, U...>();
 	}
 
-	[[nodiscard]] glm::mat4 camera() const noexcept { return pActiveCamera->viewProjection(); }
+	[[nodiscard]] auto camera() const { return pActiveCamera.get(); }
 
 	void setCamera(std::unique_ptr<ICamera> camera) noexcept { pActiveCamera = std::move(camera); }
 

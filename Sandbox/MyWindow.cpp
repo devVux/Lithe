@@ -2,6 +2,7 @@
 
 #include "EventDispatcher.hpp"
 #include "ISurface.hpp"
+#include "Log.hpp"
 
 #include <Events/KeyEvents.hpp>
 #include <Events/MouseEvents.hpp>
@@ -48,9 +49,7 @@ void onMouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 
 void onMouseScrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
 	auto* dispatcher = reinterpret_cast<EventDispatcher*>(glfwGetWindowUserPointer(window));
-	dispatcher->dispatch(
-		MouseEvents::MouseWheelEvent({static_cast<uint32_t>(xoffset), static_cast<uint32_t>(yoffset)})
-	);
+	dispatcher->dispatch(MouseEvents::MouseWheelEvent(static_cast<int>(xoffset), static_cast<int>(yoffset)));
 }
 
 void onCursorPosCallback(GLFWwindow* window, double xpos, double ypos) {

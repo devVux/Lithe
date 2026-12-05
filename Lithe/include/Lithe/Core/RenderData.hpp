@@ -30,12 +30,19 @@ struct Submesh {
 	MaterialID			 materialID;
 };
 
+struct BoundingBox {
+	glm::vec3 min;
+	glm::vec3 max;
+};
+
 struct MeshData {
 	std::string			   name;
 	std::vector<glm::vec3> positions;
 	std::vector<uint32_t>  indices;
 	std::vector<glm::vec3> normals;
 	std::vector<glm::vec2> uvs;
+	BoundingBox			   bounds;
+	glm::mat4			   transform {1.0f};
 };
 
 struct MaterialData {
@@ -52,6 +59,11 @@ struct TextureData {
 	uint32_t			 width;
 	uint32_t			 height;
 	std::vector<uint8_t> pixels;
+};
+
+struct LightData {
+	glm::vec3 position;
+	glm::vec4 color;
 };
 
 } // namespace Lithe

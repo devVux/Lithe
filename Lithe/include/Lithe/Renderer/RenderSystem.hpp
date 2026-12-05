@@ -1,9 +1,8 @@
 #pragma once
 
-#include "Allocator.hpp"
-#include "DebugLayer.hpp"
+#include "DeviceStreamingStrategy.hpp"
 #include "ForwardDecls.hpp"
-#include "IResourceCache.hpp"
+#include "IResourceRepository.hpp"
 #include "ISurface.hpp"
 #include "RenderPacket.hpp"
 
@@ -29,11 +28,15 @@ class RenderSystem {
 public:
 
 	~RenderSystem() noexcept;
-	bool init(EventDispatcher&, ISurface&, std::set<Extension> = {}) noexcept;
+	bool init(ISurface&, std::set<Extension> = {}) noexcept;
 
-	bool uploadStaticData(StaticRenderPacket&, IResourceCache&) noexcept;
-	void render(DynamicRenderPacket&, IResourceCache&) noexcept;
-	void renderOverlay() noexcept;
+	void render(StreamingStrategy&, StaticRenderBundle&, DynamicRenderBundle&, const IResourceRepository&) noexcept;
+
+private:
+
+	void begin(VkCommandBuffer) const noexcept;
+	void end(VkCommandBuffer) const noexcept;
+	void renderStc(const StaticRenderBundle&, const IResourceRepository&) noexcept;
 
 private:
 
@@ -46,13 +49,10 @@ private:
 	RAIIed<VkSurfaceKHR>   mSurface;
 	RAIIed<VkSwapchainKHR> mSwapchain;
 
-	RAIIed<VkPipeline>						   mPipeline;
-	RAIIed<VkPipelineLayout>				   mPipelineLayout;
-	RAIIed<std::vector<VkDescriptorSetLayout>> mDescriptorSetLayouts;
-
-	RAIIed<VkDescriptorPool>				  mDescriptorPool;
-	std::vector<VkDescriptorSet>			  mPersistentDescriptorSets;
-	std::vector<std::vector<VkDescriptorSet>> mDynamicDescriptorSets;
+	// RAIIed<VkPipeline>						   mPipeline;
+	// RAIIed<VkPipelineLayout>				   mPipelineLayout;
+	// RAIIed<std::vector<VkDescriptorSetLayout>> mDescriptorSetLayouts;
+	// RAIIed<VkDescriptorPool> mDescriptorPool;
 
 	RAIIed<VkCommandPool> mCommandPool;
 
@@ -64,33 +64,27 @@ private:
 	std::vector<FrameResources> mCommandBuffers;
 
 	std::vector<VkImage>			 mSwapchainImages;
-	std::vector<RAIIed<VkImageView>> mSwapchainImageViews;
-	std::vector<VkImage>			 mImages;
-	std::vector<RAIIed<VkImageView>> mImageViews;
+	RAIIed<std::vector<VkImageView>> mSwapchainImageViews;
+	RAIIed<VkImageView>				 mDepthImageView;
 
-	Buffer				mVertexBuffer;
-	Buffer				mIndexBuffer;
-	Buffer				mStorageBuffer;
-	Buffer				mMaterialBuffer;
-	std::vector<Buffer> mUniformBuffers;
+	// MappedBuffer			  mVertexBuffer;
+	// MappedBuffer			  mIndexBuffer;
+	// MappedBuffer			  mMaterialBuffer;
+	// MappedBuffer			  mTransformBuffer;
+	// MappedBuffer			  mInstanceBuffer;
+	// MappedBuffer			  mLightBuffer;
+	// std::vector<MappedBuffer> mUniformBuffers;
 
-	RAIIed<VkSampler> mGlobalSampler;
+	// RAIIed<VkSampler> mGlobalSampler;
 
 	VkQueue mGraphicsQueue;
 	VkQueue mPresentQueue;
 	VkQueue mTransferQueue;
 
-	std::vector<RAIIed<VkSemaphore>> mImageAvailableSemaphore;
-	std::vector<RAIIed<VkSemaphore>> mRenderFinishedSemaphore;
-	std::vector<RAIIed<VkFence>>	 mInFlightFence;
-	std::vector<RAIIed<VkSemaphore>> mSceneRenderedSemaphore;
-
-	Allocator mAllocator;
-
-	std::vector<Image>				 mDepthImages;
-	std::vector<RAIIed<VkImageView>> mDepthImageViews;
-
-	DebugLayer debugLayer;
+	RAIIed<std::vector<VkSemaphore>> mImageAvailableSemaphore;
+	RAIIed<std::vector<VkSemaphore>> mRenderFinishedSemaphore;
+	RAIIed<std::vector<VkFence>>	 mInFlightFence;
+	RAIIed<std::vector<VkSemaphore>> mSceneRenderedSemaphore;
 };
 
 } // namespace Lithe

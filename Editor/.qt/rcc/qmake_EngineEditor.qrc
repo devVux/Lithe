@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/EngineEditor">
+    <file alias="qmldir">/home/vullnet/dev/Lithe/Editor/EngineEditor/qmldir</file>
+  </qresource>
+</RCC>
+

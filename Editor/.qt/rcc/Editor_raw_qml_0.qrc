@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/EngineEditor/">
+    <file alias="ui.qml">/home/vullnet/dev/Lithe/Editor/ui.qml</file>
+    <file alias="hierarchy.qml">/home/vullnet/dev/Lithe/Editor/hierarchy.qml</file>
+    <file alias="inspector.qml">/home/vullnet/dev/Lithe/Editor/inspector.qml</file>
+  </qresource>
+</RCC>
+

@@ -32,8 +32,10 @@ target_include_directories(Scene
 target_sources(Scene
 	PRIVATE
 		"Scene.cpp"
+		"OrbitCamera.cpp"
 		"PerspectiveCamera.cpp"
 		"RenderMediator.cpp"
+		"SceneQuery.cpp"
 
 
     PUBLIC
@@ -41,8 +43,8 @@ target_sources(Scene
         BASE_DIRS ${LT_SCENE_INCLUDE_DIR}
         FILES
             "${LT_SCENE_INCLUDE_DIR}/Scene.hpp"
-            "${LT_SCENE_INCLUDE_DIR}/ResourceCache.hpp"
             "${LT_SCENE_INCLUDE_DIR}/PerspectiveCamera.hpp"
 			"${LT_SCENE_INCLUDE_DIR}/RenderMediator.hpp"
 			"${LT_SCENE_INCLUDE_DIR}/Components.hpp"
+			"${LT_SCENE_INCLUDE_DIR}/LinearResourceRepository.hpp"
 )

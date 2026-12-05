@@ -8,23 +8,19 @@
 
 namespace Lithe {
 
-StaticRenderBundle RenderMediator::staticPass(const Scene& scene, const IResourceCache& cache) const noexcept {
+StaticRenderBundle RenderMediator::staticPass(const Scene& scene, const IResourceRepository& repo) const noexcept {
 	StaticRenderBundle bundle;
 
-	auto res = scene.query<MeshComponent, TransformComponent, RenderComponent, StaticComponent>().each();
+	auto res = scene.query<MeshComponent, RenderComponent, StaticComponent>().each();
 
-	bundle.transforms.reserve(std::distance(res.begin(), res.end()));
-
-	for (const auto& [entity, mesh, transform, isRenderable, isStatic] : res) {
-		if (isRenderable && isStatic) {
-			const auto& submeshes = cache.getSubmeshes(mesh);
+	for (const auto& [entity, mesh, doRender, isStatic] : res) {
+		if (isStatic && doRender) {
+			const auto& submeshes = repo.getSubmeshes(mesh);
 			for (const auto& submesh : submeshes)
 				// Additional info such as cull mode and primitive.
 				// Enable dynamic features for this.
 				// Note: Different cull modes might require different pipelines
 				bundle.pkts.emplace_back(RenderKey(mesh, submesh.materialID));
-
-			bundle.transforms.emplace_back(transform);
 		}
 	}
 
@@ -32,7 +28,18 @@ StaticRenderBundle RenderMediator::staticPass(const Scene& scene, const IResourc
 }
 
 DynamicRenderBundle RenderMediator::dynamicPass(const Scene& scene) const noexcept {
-	return {.camera = scene.camera()};
+	DynamicRenderBundle bundle;
+
+	auto lights = scene.query<StaticComponent, RenderComponent, LightComponent>().each();
+
+	bundle.lights.reserve(std::distance(lights.begin(), lights.end()));
+
+	for (const auto& [entity, isStatic, doRender, light] : lights)
+		if (isStatic && doRender)
+			bundle.lights.emplace_back(light.position, light.color);
+
+	bundle.camera = scene.camera();
+	return bundle;
 }
 
 } // namespace Lithe

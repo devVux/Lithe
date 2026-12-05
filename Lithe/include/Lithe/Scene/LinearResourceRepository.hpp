@@ -1,17 +1,20 @@
 #pragma once
 
 #include "IDs.hpp"
-#include "IResourceCache.hpp"
+#include "IResourceRepository.hpp"
 
 #include <algorithm>
+#include <functional>
 #include <iterator>
 #include <string>
 
 namespace Lithe {
 
-class ResourceCache: public IResourceCache {
+class LinearResourceRepository: public IResourceRepository {
 
 public:
+
+	~LinearResourceRepository() noexcept override = default;
 
 	[[nodiscard]] std::optional<MeshID> addMesh(MeshData data, std::vector<Submesh> submeshes) noexcept override {
 		auto it = std::ranges::find_if(mMeshes, [&data](const auto& item) noexcept {
@@ -56,21 +59,21 @@ public:
 		return TextureID(mTextures.size() - 1);
 	}
 
-	[[nodiscard]] std::size_t vertexCount() const noexcept override { return mVertexCount; }
-
-	[[nodiscard]] std::size_t indexCount() const noexcept override { return mIndexCount; }
-
-	[[nodiscard]] std::size_t materialCount() const noexcept override { return mMaterials.size(); }
-
-	[[nodiscard]] std::size_t textureCount() const noexcept override { return mTextures.size(); }
-
-	[[nodiscard]] MaterialData getMaterial(MaterialID id) const noexcept override {
-		return mMaterials[static_cast<std::size_t>(id)];
+	[[nodiscard]] std::expected<std::reference_wrapper<const MaterialData>, RE>
+	getMaterial(MaterialID id) const noexcept override {
+		return {mMaterials[static_cast<std::size_t>(id)]};
 	}
 
-	[[nodiscard]] TextureData getTexture(TextureID id) const noexcept override {
-		return mTextures[static_cast<std::size_t>(id)];
+	[[nodiscard]] std::expected<std::reference_wrapper<const TextureData>, RE>
+	getTexture(TextureID id) const noexcept override {
+		return {mTextures[static_cast<std::size_t>(id)]};
 	}
+
+	[[nodiscard]] std::expected<std::reference_wrapper<const MeshData>, RE> getMesh(MeshID id) const noexcept override {
+		return {mMeshes[static_cast<std::size_t>(id)]};
+	}
+
+	std::vector<Submesh> getSubmeshes(MeshID id) const override { return mSubmeshes[static_cast<std::size_t>(id)]; }
 
 	[[nodiscard]] std::optional<TextureID> getTexture(const std::string& name) const noexcept {
 		auto it = std::ranges::find_if(mTextures, [&name](const auto& item) noexcept {
@@ -94,38 +97,13 @@ public:
 		return MaterialID {0};
 	}
 
-	[[nodiscard]] std::vector<std::pair<MeshID, MeshData>> meshes() const noexcept override {
-		std::vector<std::pair<MeshID, MeshData>> result;
-		result.reserve(mMeshes.size());
-		for (std::size_t i = 0; i < mMeshes.size(); ++i)
-			result.emplace_back(i, mMeshes[i]);
+	[[nodiscard]] std::size_t residentVertexCount() const noexcept override { return mVertexCount; }
 
-		return result;
-	}
+	[[nodiscard]] std::size_t residentIndexCount() const noexcept override { return mIndexCount; }
 
-	[[nodiscard]] std::vector<std::pair<MaterialID, MaterialData>> materials() const noexcept override {
-		std::vector<std::pair<MaterialID, MaterialData>> result;
-		result.reserve(mMaterials.size());
-		for (std::size_t i = 0; i < mMaterials.size(); ++i)
-			result.emplace_back(i, mMaterials[i]);
+	[[nodiscard]] std::size_t residentMaterialCount() const noexcept override { return mMaterials.size(); }
 
-		return result;
-	}
-
-	[[nodiscard]] std::vector<std::pair<TextureID, TextureData>> textures() const noexcept override {
-		std::vector<std::pair<TextureID, TextureData>> result;
-		result.reserve(mTextures.size());
-		for (std::size_t i = 0; i < mTextures.size(); ++i)
-			result.emplace_back(std::make_pair(i, mTextures[i]));
-
-		return result;
-	}
-
-	[[nodiscard]] MeshData getMesh(MeshID id) const noexcept override { return mMeshes[static_cast<std::size_t>(id)]; }
-
-	std::vector<Submesh> getSubmeshes(MeshID id) const noexcept override {
-		return mSubmeshes[static_cast<std::size_t>(id)];
-	}
+	[[nodiscard]] std::size_t residentTextureCount() const noexcept override { return mTextures.size(); }
 
 private:
 

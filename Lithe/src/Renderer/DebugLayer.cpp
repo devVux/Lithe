@@ -149,30 +149,30 @@ void DebugLayer::init(
 		return io.WantCaptureMouse;
 	});
 
-	dispatcher.on<MouseButtonPressedEvent>([&io](const MouseButtonPressedEvent& e) {
-		io.AddMouseButtonEvent((int) e.button, true);
-		return io.WantCaptureMouse;
-	});
+	// dispatcher.on<MouseButtonPressedEvent>([&io](const MouseButtonPressedEvent& e) {
+	//	io.AddMouseButtonEvent((int) e.button, true);
+	//	return false;
+	//});
 
-	dispatcher.on<MouseButtonReleasedEvent>([&io](const MouseButtonReleasedEvent& e) {
-		io.AddMouseButtonEvent((int) e.button, false);
-		return io.WantCaptureMouse;
-	});
+	// dispatcher.on<MouseButtonReleasedEvent>([&io](const MouseButtonReleasedEvent& e) {
+	//	io.AddMouseButtonEvent((int) e.button, false);
+	//	return io.WantCaptureMouse;
+	//});
 
-	dispatcher.on<MouseWheelEvent>([&io](const MouseWheelEvent& e) {
-		io.AddMouseWheelEvent(e.pos.x, e.pos.y);
-		return io.WantCaptureMouse;
-	});
+	// dispatcher.on<MouseWheelEvent>([&io](const MouseWheelEvent& e) {
+	//	io.AddMouseWheelEvent(e.pos.x, e.pos.y);
+	//	return false;
+	//});
 
-	dispatcher.on<KeyPressedEvent>([&io](const KeyPressedEvent& e) {
-		io.AddKeyEvent(ToImGuiKey(e.keyCode), true);
-		return io.WantCaptureKeyboard;
-	});
+	// dispatcher.on<KeyPressedEvent>([&io](const KeyPressedEvent& e) {
+	//	io.AddKeyEvent(ToImGuiKey(e.keyCode), true);
+	//	return io.WantCaptureKeyboard;
+	//});
 
-	dispatcher.on<KeyReleasedEvent>([&io](const KeyReleasedEvent& e) {
-		io.AddKeyEvent(ToImGuiKey(e.keyCode), false);
-		return io.WantCaptureKeyboard;
-	});
+	// dispatcher.on<KeyReleasedEvent>([&io](const KeyReleasedEvent& e) {
+	//	io.AddKeyEvent(ToImGuiKey(e.keyCode), false);
+	//	return io.WantCaptureKeyboard;
+	//});
 
 	ImGui_ImplVulkan_InitInfo initInfo = {};
 	initInfo.Instance				   = instance;

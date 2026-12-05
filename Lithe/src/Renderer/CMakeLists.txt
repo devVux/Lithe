@@ -40,19 +40,27 @@ target_include_directories(Renderer
 ## Sources
 target_sources(Renderer
     PRIVATE
-        "RenderSystem.cpp"
         "Allocator.cpp"
-		"DebugLayer.cpp"
+        "RenderSystem.cpp"
+        "PipelineBuilder.cpp"
+		#"DebugLayer.cpp"
+		#"UILayer.cpp"
 
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS ${LT_RENDERER_INCLUDE_DIR}
         FILES
+			"${LT_RENDERER_INCLUDE_DIR}/Allocator.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/DeviceStreamingStrategy.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/DeviceUploadStrategy.hpp"
             "${LT_RENDERER_INCLUDE_DIR}/ForwardDecls.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/PipelineBuilder.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/RenderAllocationTracker.hpp"
+            "${LT_RENDERER_INCLUDE_DIR}/RenderGraph.hpp"
             "${LT_RENDERER_INCLUDE_DIR}/RenderSystem.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/ResourceManager.hpp"
             "${LT_RENDERER_INCLUDE_DIR}/SurfaceFactory.hpp"
-            "${LT_RENDERER_INCLUDE_DIR}/Allocator.hpp"
-			"${LT_RENDERER_INCLUDE_DIR}/DebugLayer.hpp"
+			"${LT_RENDERER_INCLUDE_DIR}/RenderAllocationTracker.hpp"
 )
 
 if(WIN32)

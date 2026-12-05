@@ -5,11 +5,11 @@ layout(location = 1) in vec3 inNormal;
 layout(location = 2) in vec2 inTextureCoord;
 
 layout(location = 1) flat out uint vMaterialIndex;
-layout(location = 2) flat out uint vTextureIndex;
+layout(location = 2) out vec3 vNormal;
 layout(location = 3) out vec2 vTextureCoord;
 
 
-// Set 0 - Per frame
+// Set 0 - Global/per frame
 layout(set = 0, binding = 0) uniform CameraUBO {
 	mat4 viewProjection;
 };
@@ -20,20 +20,26 @@ layout(set = 0, binding = 0) uniform CameraUBO {
 
 // Set 2 - Per object
 struct InstanceData {
-    mat4 model;
-    uint materialIndex;
-    uint textureIndex;
+	uint transformIndex;
+	uint materialIndex;
+	uint pad[2];
 };
 
-layout(std430, set = 2, binding = 0) readonly buffer ObjectSSBO {
-    InstanceData objects[];
+layout(std430, set = 2, binding = 0) readonly buffer InstanceBuffer {
+	InstanceData instances[];
+};
+
+layout(std430, set = 2, binding = 1) readonly buffer TransformBuffer {
+	mat4 transforms[];
 };
 
 
 void main() {
-    gl_Position = viewProjection * objects[gl_InstanceIndex].model * vec4(inPosition, 1.0);
+	InstanceData instance = instances[gl_InstanceIndex];
 
-	vMaterialIndex = objects[gl_InstanceIndex].materialIndex;
-	vTextureIndex = objects[gl_InstanceIndex].textureIndex;
+    gl_Position = viewProjection * transforms[instance.transformIndex] * vec4(inPosition, 1.0);
+
+	vMaterialIndex = instance.materialIndex;
+	vNormal = inNormal;
 	vTextureCoord = inTextureCoord;
 }

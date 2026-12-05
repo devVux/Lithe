@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ICamera.hpp"
 #include "IDs.hpp"
 #include "RenderKey.hpp"
 
@@ -17,17 +18,15 @@ struct StaticRenderPacket {
 	[[nodiscard]] auto materialID() const noexcept { return key.materialID(); }
 };
 
-struct DynamicRenderPacket {
-	// TODO
-};
+struct DynamicRenderPacket { };
 
 struct StaticRenderBundle {
 	std::vector<StaticRenderPacket> pkts;
-	std::vector<glm::mat4>			transforms;
 };
 
 struct DynamicRenderBundle {
-	glm::mat4 camera;
+	ICamera*			   camera;
+	std::vector<LightData> lights;
 	// std::vector<glm::mat4> cameras;
 };
 

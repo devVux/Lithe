@@ -1,0 +1,5 @@
+module EngineEditor
+typeinfo Editor.qmltypes
+prefer :/EngineEditor/
+depends QtQuick
+

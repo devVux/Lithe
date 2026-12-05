@@ -13,13 +13,6 @@ target_compile_features(Sandbox PRIVATE cxx_std_23)
 find_package(glfw3 REQUIRED)
 find_package(spdlog REQUIRED)
 
-target_link_libraries(Sandbox
-    PRIVATE
-        Lithe
-        glfw
-        spdlog::spdlog
-)
-
 option(USE_WAYLAND "Use Wayland on Linux" OFF)
 
 if(WIN32)
@@ -51,6 +44,14 @@ elseif(UNIX AND NOT APPLE)
     endif()
 
 endif()
+
+
+target_link_libraries(Sandbox
+    PRIVATE
+        Lithe
+        glfw
+        spdlog::spdlog
+)
 
 ## Installation
 install(TARGETS Sandbox

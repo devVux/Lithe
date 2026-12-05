@@ -1,54 +1,57 @@
 #include "PerspectiveCamera.hpp"
 
-#include <glm/gtc/matrix_transform.hpp>
+#include "EventDispatcher.hpp"
+#include "Log.hpp"
+
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/ext/quaternion_geometric.hpp>
 #include <glm/ext/quaternion_trigonometric.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtx/rotate_vector.hpp>
 
 namespace Lithe {
 
-PerspectiveCamera::PerspectiveCamera(glm::vec3 position, glm::vec3 target): 
- 	mPosition(position),
-	mProjection(glm::perspectiveRH_ZO(glm::radians(60.0f), (16.0f / 9.0f), 0.01f, 100.0f)),
-	mView(glm::lookAtRH(position, target, glm::vec3(0.0f, 1.0f, 0.0f)))
-	{ 
-	
-	
-	}
+PerspectiveCamera::PerspectiveCamera(EventDispatcher& dispatcher, glm::vec3 position, glm::vec3 target)
+	: mPosition(position), mProjection(glm::perspectiveRH(glm::radians(60.0f), (16.0f / 9.0f), 0.01f, 1000.0f)),
+	  mView(glm::lookAtRH(position, target, glm::vec3(0.0f, 1.0f, 0.0f))), mTarget(target) { }
 
-static float angle = 0.0f;
+static glm::vec2 lastMousePos;
+static bool		 dragging {false};
 
 void PerspectiveCamera::update(Timestep ts, IInput& input) noexcept {
-	static constexpr float moveSpeed = 15.0f;
-	static constexpr float rotationSpeed = 0.75f;
+	static constexpr glm::vec3 worldUp = {0.0f, 1.0f, 0.0f};
 
-	static constexpr auto worldUp = glm::vec3(0.0f, 1.0f, 0.0f);
+	glm::vec3 forward = glm::normalize(mTarget - mPosition);
+	glm::vec3 right	  = glm::normalize(glm::cross(forward, worldUp));
+	float	  speed	  = ts * 10.0f;
 
-	float velocity = moveSpeed * ts;
-
-	if (input.isKeyDown(Key::Q))
-		angle += glm::radians(-rotationSpeed);
-	if (input.isKeyDown(Key::E))
-		angle += glm::radians(rotationSpeed);
-
-	glm::vec3 front;
-	front.x = sin(angle);
-	front.y = 0.0f;
-	front.z = -cos(angle);
-	front = glm::normalize(front);
-
-	glm::vec3 right = glm::normalize(glm::cross(front, worldUp));
-
+	glm::vec3 translation(0.0f);
 	if (input.isKeyDown(Key::W))
-		mPosition += front * velocity;
+		translation += speed * forward;
 	if (input.isKeyDown(Key::S))
-		mPosition += -front * velocity;
+		translation -= speed * forward;
 	if (input.isKeyDown(Key::A))
-		mPosition += -right * velocity;
+		translation -= speed * right;
 	if (input.isKeyDown(Key::D))
-		mPosition += right * velocity;
+		translation += speed * right;
 
-	glm::vec3 target = mPosition + front;
+	glm::vec3 arm = mTarget - mPosition;
+	if (input.isKeyDown(Key::UP))
+		arm += speed * worldUp;
+	if (input.isKeyDown(Key::DOWN))
+		arm -= speed * worldUp;
+	if (input.isKeyDown(Key::LEFT))
+		arm -= speed * right;
+	if (input.isKeyDown(Key::RIGHT))
+		arm += speed * right;
 
-	mView = glm::lookAtRH(mPosition, target, worldUp);
+	mTarget = mPosition + arm;
+
+	mPosition += translation;
+	mTarget	  += translation;
+
+	mView		= glm::lookAtRH(mPosition, mTarget, worldUp);
+	mProjection = glm::perspectiveRH(glm::radians(60.0f), 16.0f / 9.0f, 0.1f, 1000.0f);
 }
 
-}
+} // namespace Lithe

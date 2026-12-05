@@ -25,7 +25,7 @@ foreach(CONFIG ${CMAKE_CONFIGURATION_TYPES})
 endforeach()
 
 add_subdirectory(Sandbox)
-#add_subdirectory(Editor)
+add_subdirectory(Editor)
 add_subdirectory(Lithe)
 
 add_custom_target(copy-compile-commands ALL

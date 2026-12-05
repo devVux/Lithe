@@ -1,14 +1,13 @@
 #pragma once
 
-#include "IResourceCache.hpp"
+#include "IResourceRepository.hpp"
 #include "RenderPacket.hpp"
 #include "Scene.hpp"
 
 namespace Lithe {
 
 struct RenderMediator {
-
-	StaticRenderBundle	staticPass(const Scene&, const IResourceCache&) const noexcept;
+	StaticRenderBundle	staticPass(const Scene&, const IResourceRepository&) const noexcept;
 	DynamicRenderBundle dynamicPass(const Scene&) const noexcept;
 };
 

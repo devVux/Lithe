@@ -1,30 +1,31 @@
 #pragma once
 
-#include "ICamera.hpp"
 #include "EventDispatcher.hpp"
-
-#include <glm/gtc/quaternion.hpp>
+#include "ICamera.hpp"
 
 namespace Lithe {
 
 class PerspectiveCamera: public ICamera {
 
-	public:
+public:
 
-		PerspectiveCamera(glm::vec3 position, glm::vec3 target);
+	PerspectiveCamera(EventDispatcher&, glm::vec3 position, glm::vec3 target);
 
-		void update(Timestep, IInput&) noexcept override;
+	void update(Timestep, IInput&) noexcept override;
 
-		glm::mat4 viewProjection() const noexcept override { return mProjection * mView; }
+	glm::mat4 viewProjection() const noexcept override { return mProjection * mView; }
 
-	private:
+	[[nodiscard]] glm::vec3 position() const noexcept override { return mPosition; }
 
-		glm::mat4 mProjection;
-		glm::mat4 mView;
+	[[nodiscard]] glm::vec3 target() const noexcept override { return mTarget; }
 
-		glm::vec3 mPosition;
+private:
 
+	glm::mat4 mProjection;
+	glm::mat4 mView;
+
+	glm::vec3 mPosition;
+	glm::vec3 mTarget;
 };
 
-
-}
+} // namespace Lithe
